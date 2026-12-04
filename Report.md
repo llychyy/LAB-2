@@ -186,4 +186,84 @@ The source code revealed a simple HTML webpage containing the title "BlueMoon:20
 - `.blue.jpg` – Referenced as the website favicon.
 - `.starts.jpeg` – Referenced as the homepage image.
 
+---
+
+## 7. FTP Service Investigation
+
+### 7.1 FTP Connection and Anonymous Login Investigation
+
+**Command:**
+
+```bash
+ftp 192.168.56.103
+```
+
+The purpose of this step was to investigate the FTP service discovered on port 21 and determine whether the target machine allowed anonymous access.
+
+![FTP Connection and Anonymous Login](image%2010.png)
+
+*Figure 10: FTP Connection and Anonymous Login Investigation*
+
+The FTP connection was established successfully. However, the anonymous login attempt was rejected because FTP access was restricted, reducing the risk of unauthenticated users accessing files through this service.
+
+### 7.2 Terminating the FTP Session
+
+**Command:**
+
+```bash
+bye
+```
+
+The purpose of this step was to properly terminate the FTP session after completing the anonymous login investigation. Closing the session ensures that the FTP client disconnects from the target server before proceeding with other security testing activities.
+
+![Terminating FTP Session](image%2011.png)
+
+*Figure 11: Terminating the FTP Session*
+
+This confirmed that the FTP session was terminated successfully.
+
+### 7.3 FTP Enumeration Using Nmap
+
+**Command:**
+
+```bash
+sudo nmap -p 21 -sV --script ftp-anon,ftp-syst 192.168.56.103
+```
+
+The purpose of this step was to further investigate the FTP service running on port 21 of the BlueMoon target machine and determine whether it exposed additional information.
+
+![FTP Enumeration Using Nmap](image%2012.png)
+
+*Figure 12: FTP Enumeration Results Using Nmap*
+
+The Nmap scan confirmed that port 21 was open and running the FTP service vsFTPd 3.0.3.
+
+
+---
+
+## 8. SSH Service Enumeration
+
+### 8.1 SSH Service Enumeration Using Nmap
+
+**Command:**
+
+```bash
+sudo nmap -p 22 -sV --script ssh-hostkey,ssh2-enum-algos 192.168.56.103
+```
+
+The purpose of this step was to investigate the SSH service running on port 22 of the BlueMoon target machine. SSH provides secure remote access, and examining its configuration can help identify potential security weaknesses.
+
+![SSH Service Enumeration - Part 1](image%2013.png)
+
+*Figure 13: SSH Service Enumeration (Part 1)*
+
+![SSH Service Enumeration - Part 2](image%2014.png)
+
+*Figure 14: SSH Service Enumeration (Part 2)*
+
+The Nmap scan confirmed that port 22 was open and running OpenSSH 7.9p1 Debian 10+deb10u2, using SSH protocol version 2.0.
+
+
+
+
 
