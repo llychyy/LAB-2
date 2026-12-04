@@ -133,3 +133,57 @@ The Nmap scan identified three open TCP ports:
 | 21/tcp | FTP | File transfer service |
 | 22/tcp | SSH | Secure remote access service |
 | 80/tcp | HTTP | Web server service |
+
+---
+
+## 6. Web Application Investigation
+
+### 6.1 Web Application Investigation
+
+**Target URL:** http://192.168.56.103
+
+The purpose of this step was to investigate the HTTP service identified during the Nmap scan and examine the web application for potentially exposed resources.
+
+![BlueMoon Web Application](image%207.png)
+
+*Figure 7: BlueMoon Web Application in Firefox*
+
+The BlueMoon target IP address was entered into the Firefox web browser in Kali Linux. The website was inspected to identify visible pages, links and other features that might provide useful information for subsequent security testing.
+
+### 6.2 Directory Enumeration Using Gobuster
+
+**Command:**
+    
+    gobuster dir -u http://192.168.56.103 -w /usr/share/wordlists/dirb/common.txt -t 10
+
+This step was performed to discover hidden or unlinked directories and files on the BlueMoon web server. This process helps identify potentially exposed resources that may contain useful information or security weaknesses.
+
+![Gobuster Directory Enumeration](image%208.png)
+
+*Figure 8: Directory Enumeration Results Using Gobuster*
+
+The Gobuster scan successfully tested 4,613 entries and completed with 100% progress. Five paths were reported:
+
+| Path | Status Code | Description |
+|---|---:|---|
+| /.htaccess | 403 | Access forbidden |
+| /.hta | 403 | Access forbidden |
+| /.htppasswd | 403 | Access forbidden |
+| /index.html | 200 | Access homepage |
+| /server-status | 403 | Access forbidden |
+
+
+### 6.3 HTML Source Code Investigation
+
+The purpose of this step was to examine the HTML source code of the BlueMoon website for additional information that might not be visible on the webpage.
+
+![HTML Source Code Investigation](image%209.png)
+
+*Figure 9: HTML Source Code Investigation*
+
+The source code revealed a simple HTML webpage containing the title "BlueMoon:2021", a welcome message and two image file references:
+
+- `.blue.jpg` – Referenced as the website favicon.
+- `.starts.jpeg` – Referenced as the homepage image.
+
+
