@@ -49,7 +49,11 @@ The result showed that the IP address was **192.168.56.104/24** on the eth0 inte
 sudo netdiscover
 ```
 
-Netdiscover is a network reconnaissance tool that uses ARP requests to discover active devices on a local network. This command was executed to identify possible target machines connected to the host-only network.
+Netdiscover is a network reconnaissance tool that uses ARP requests to discover active devices on a local network. This command was executed to identify possible target machines connected to the host-only network
+
+![Discovering Active Hosts Using Netdiscover](image%202.png)
+
+*Figure 2: Discovering Active Hosts Using Netdiscover*
 
 The scan identified three responding IP addresses:
 
