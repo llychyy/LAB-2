@@ -263,6 +263,98 @@ The purpose of this step was to investigate the SSH service running on port 22 o
 
 The Nmap scan confirmed that port 22 was open and running OpenSSH 7.9p1 Debian 10+deb10u2, using SSH protocol version 2.0.
 
+---
+
+## 9. Extended Web Enumeration
+
+### 9.1 Extended Web Enumeration Using Gobuster
+
+**Command:**
+
+```bash
+gobuster dir -u http://192.168.56.103 -w /usr/share/wordlists/dirb/common.txt -x php,txt,html -t 10
+```
+
+The purpose of this step was to expand the web enumeration process by searching for files with specific extensions that might not have been identified during the initial Gobuster scan.
+
+![Extended Web Enumeration Using Gobuster](image%2015.png)
+
+*Figure 15: Extended Web Enumeration Results Using Gobuster*
+
+The scan identified `/index.html` as an accessible resource with HTTP status code 200. Several paths, including `.htaccess`, `.htpasswd`, `.hta` and their extension variants, returned HTTP status code 403, indicating that access was forbidden.
+
+The `/server-status` path also returned HTTP status code 403.
+
+No additional accessible PHP or TXT resources were identified using the selected wordlist.
+
+---
+
+## 10. Full TCP Port Scanning
+
+### 10.1 Full TCP Port Scanning Using Nmap
+
+**Command:**
+
+```bash
+sudo nmap -p- --open 192.168.56.103
+```
+
+The purpose of this step was to identify any additional open TCP ports that might not have been detected during the initial Nmap scan, which examined the default 1,000 ports.
+
+![Full TCP Port Scanning](image%2016.png)
+
+*Figure 16: Full TCP Port Scanning Results Using Nmap*
+
+The results confirmed that BlueMoon exposed three TCP services:
+
+| Port | Service |
+|---|---|
+| 21/tcp | FTP |
+| 22/tcp | SSH |
+| 80/tcp | HTTP |
+
+---
+
+## 11. FTP Security Assessment
+
+### 11.1 FTP Security Assessment Using Nmap
+
+**Command:**
+
+```bash
+sudo nmap -p 21 --script ftp-anon,ftp-syst,ftp-bounce 192.168.56.103
+```
+
+The purpose of this step was to investigate potential security weaknesses in the FTP service running on port 21 of the BlueMoon target machine.
+
+![FTP Security Assessment](image%2017.png)
+
+*Figure 17: FTP Security Assessment Results Using Nmap*
+
+The FTP assessment did not identify evidence of anonymous FTP access, FTP bounce behaviour or additional system information disclosure.
+
+---
+
+## 12. HTTP Security Assessment
+
+### 12.1 HTTP Security Assessment Using Nmap
+
+**Command:**
+
+```bash
+sudo nmap -p 80 --script http-title,http-headers,http-methods 192.168.56.103
+```
+
+The purpose of this step was to investigate the HTTP service running on port 80 of the BlueMoon target machine and identify potentially insecure web server configurations.
+
+![HTTP Security Assessment](image%2018.png)
+
+*Figure 18: HTTP Security Assessment Results Using Nmap*
+
+The Nmap scan confirmed that port 80 was open and running an HTTP service. The HTTP response headers also included information such as the server date, last-modified date, content length and connection type.
+
+
+
 
 
 
