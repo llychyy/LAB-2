@@ -20,6 +20,6 @@ The purpose of this lab is to practise the stages of system hacking, including r
 
 ## 3. Lab Environment
 
-Attacker Machine : Kali Linux
-Target Machine : BlueMoon
+- Attacker Machine : Kali Linux
+- Target Machine : BlueMoon
 
