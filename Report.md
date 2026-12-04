@@ -353,6 +353,44 @@ The purpose of this step was to investigate the HTTP service running on port 80 
 
 The Nmap scan confirmed that port 80 was open and running an HTTP service. The HTTP response headers also included information such as the server date, last-modified date, content length and connection type.
 
+---
+
+## 13. Investigation of Website Resources
+
+### 13.1 Checking the .blue.jpg Resource
+
+**Command:**
+
+```bash
+curl -I http://192.168.56.103/.blue.jpg
+```
+
+The purpose of this investigation was to examine the image files identified during the HTML source code analysis of the BlueMoon website. This step aimed to determine whether the referenced files were accessible and whether the server disclosed additional information about these resources.
+
+![Blue Image Resource Investigation](image%2019.png)
+
+*Figure 19: Checking the .blue.jpg Resource Using curl*
+
+The server returned HTTP status code **200 OK**, confirming that the `.blue.jpg` resource was accessible.
+
+The response identified Apache/2.4.38 (Debian) as the web server and image/jpeg as the content type.
+
+### 13.2 Checking the .starts.jpeg Resource
+
+**Command:**
+
+```bash
+curl -I http://192.168.56.103/.starts.jpeg
+```
+![Starts Image Resource Investigation](image%2020.png)
+
+*Figure 20: Checking the .starts.jpeg Resource Using curl*
+
+The `.starts.jpeg` resource was also investigated using curl to determine whether it was accessible through the BlueMoon HTTP service.
+
+Both image files were successfully accessed through the HTTP service, and both responses identified the web server as Apache/2.4.38 (Debian).
+
+
 
 
 
