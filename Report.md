@@ -98,3 +98,38 @@ We going to identified which one is BlueMoon IP address using MAC address. From 
 
 The results is 192.168.56.103 is belongs to BlueMoon.
 
+
+---
+
+## 5. Nmap Port and Service Scanning
+
+### 5.1 Nmap Port and Service Scanning
+
+**Command:**
+```bash
+sudo nmap -sC -Sv -Pn -vv 192.168.56.103
+```
+
+The purpose of this scanning process was to identify open ports, active services and software versions running on the BlueMoon target machine. This information is important because exposed services may contain vulnerabilities that could be exploited to gain unauthorised access.
+
+
+![Nmap Port and Service Scanning - First Screenshot](image%205.png)
+
+*Figure 5: Nmap Port and Service Scanning (Part 1)*
+
+![Nmap Port and Service Scanning - Second Screenshot](image%206.png)
+
+*Figure 6: Nmap Port and Service Scanning (Part 2)*
+
+
+After confirming that the BlueMoon target machine was assigned the IP address 192.168.56.103, Nmap was used to perform a detailed port and service scan.
+The -sC option executed default Nmap scripts, while -sV attempted to identify the versions of running services. The -Pn option skipped the initial host discovery check, and -vv provided additional details about the scanning process.
+
+
+The Nmap scan identified three open TCP ports:
+
+| Port | Service | Description |
+|---|---|---|
+| 21/tcp | FTP | File transfer service |
+| 22/tcp | SSH | Secure remote access service |
+| 80/tcp | HTTP | Web server service |
