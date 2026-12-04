@@ -34,6 +34,9 @@ Reconnaissance is the process of gathering information about a target system bef
 ```bash
 ip -4 addr
 ```
+![Identifying the Attacker IP Address](image.png)
+
+*Figure 1: Identifying the Attacker IP Address*
 
 This command displays the IPv4 addresses assigned to the network interfaces on Kali Linux. It was used to identify the attacker's IP address and determine the network range for subsequent scanning
 
