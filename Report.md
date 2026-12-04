@@ -72,6 +72,12 @@ sudo nmap -sn 132.168.56.0/24
 
 Nmap was used to perform host discovery on the isolated virtual network. The `-sn` option instructs Nmap to identify active hosts without performing a port scan.
 
+
+![Host Discovery Using Nmap](image%203.png)
+
+*Figure 3: Host Discovery Using Nmap*
+
+
 The Nmap scan successfully examined 256 IP addresses and identified four active hosts:
 
 - 192.168.56.1
@@ -83,12 +89,12 @@ The results also displayed MAC addresses, including Oracle VirtualBox network in
 
 ### 4.4 Finding BlueMoon IP Address
 
-The BlueMoon IP address was identified by comparing the MAC addresses obtained from the Nmap scan with the MAC address shown in the BlueMoon network settings.
+We going to identified which one is BlueMoon IP address using MAC address. From Nmap scan, we got four IP address and four MAC address, 192.168.56.1 is for VirtualBox host adapter, and 192.168.56.104 is for Kali Linux. There left with two possible IP address which is 192.168.56.100 and 192.168.56.103. When we check MAC address for BlueMoon at Network setting, we can see that the BlueMoon MAC address is 080027FD48A4 which belongs to 192.168.56.103 IP address.
 
-From the Nmap scan, four IP addresses were identified. The address 192.168.56.1 belonged to the VirtualBox host adapter, while 192.168.56.104 belonged to Kali Linux.
 
-The remaining possible target addresses were 192.168.56.100 and 192.168.56.103.
+![Finding BlueMoon IP Address](image%204.png)
 
-After checking the MAC address in the BlueMoon network settings, the MAC address **080027FD48A4** was matched with IP address **192.168.56.103**.
+*Figure 4: Finding BlueMoon IP Address*
 
-Therefore, the BlueMoon target machine was identified as **192.168.56.103**.
+The results is 192.168.56.103 is belongs to BlueMoon.
+
