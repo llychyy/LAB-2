@@ -35,7 +35,7 @@ Reconnaissance is the process of gathering information about a target system bef
 ip -4 addr
 ```
 
-This command displays the IPv4 addresses assigned to the network interfaces on Kali Linux. It was used to identify the attacker's IP address and determine the network range for subsequent scanning.
+This command displays the IPv4 addresses assigned to the network interfaces on Kali Linux. It was used to identify the attacker's IP address and determine the network range for subsequent scanning
 
 The result showed that the IP address was **192.168.56.104/24** on the eth0 interface. This indicates that the machine belongs to the 192.168.56.0/24 network.
 
