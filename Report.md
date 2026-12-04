@@ -23,3 +23,65 @@ The purpose of this lab is to practise the stages of system hacking, including r
 - Attacker Machine : Kali Linux
 - Target Machine : BlueMoon
 
+
+## 4. Reconnaissance
+
+Reconnaissance is the process of gathering information about a target system before conducting further security testing. During this stage, the IP addresses of the attacker and target machines are identified.
+
+### 4.1 Identifying the Attacker IP Address
+
+**Command:**
+```bash
+ip -4 addr
+```
+
+This command displays the IPv4 addresses assigned to the network interfaces on Kali Linux. It was used to identify the attacker's IP address and determine the network range for subsequent scanning.
+
+The result showed that the IP address was **192.168.56.104/24** on the eth0 interface. This indicates that the machine belongs to the 192.168.56.0/24 network.
+
+### 4.2 Discovering Active Hosts Using Netdiscover
+
+**Command:**
+```bash
+sudo netdiscover
+```
+
+Netdiscover is a network reconnaissance tool that uses ARP requests to discover active devices on a local network. This command was executed to identify possible target machines connected to the host-only network.
+
+The scan identified three responding IP addresses:
+
+- 192.168.53.1
+- 192.168.56.100
+- 192.168.56.103
+
+The results also displayed MAC addresses and associated vendor information. The addresses 192.168.56.100 and 192.168.56.103 were identified as possible virtual machine addresses requiring further verification.
+
+### 4.3 Host Discovery Using Nmap
+
+**Command:**
+```bash
+sudo nmap -sn 132.168.56.0/24
+```
+
+Nmap was used to perform host discovery on the isolated virtual network. The `-sn` option instructs Nmap to identify active hosts without performing a port scan.
+
+The Nmap scan successfully examined 256 IP addresses and identified four active hosts:
+
+- 192.168.56.1
+- 192.168.56.100
+- 192.168.56.103
+- 192.168.56.104
+
+The results also displayed MAC addresses, including Oracle VirtualBox network interface information for two of the discovered devices.
+
+### 4.4 Finding BlueMoon IP Address
+
+The BlueMoon IP address was identified by comparing the MAC addresses obtained from the Nmap scan with the MAC address shown in the BlueMoon network settings.
+
+From the Nmap scan, four IP addresses were identified. The address 192.168.56.1 belonged to the VirtualBox host adapter, while 192.168.56.104 belonged to Kali Linux.
+
+The remaining possible target addresses were 192.168.56.100 and 192.168.56.103.
+
+After checking the MAC address in the BlueMoon network settings, the MAC address **080027FD48A4** was matched with IP address **192.168.56.103**.
+
+Therefore, the BlueMoon target machine was identified as **192.168.56.103**.
