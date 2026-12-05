@@ -632,6 +632,64 @@ The Netcat connection was established successfully. The output confirmed that po
 
 The server returned response code 220, indicating that it was ready to accept FTP commands.
 
+## 22. Investigation of Web Server Configuration
+
+The purpose of this investigation was to examine the BlueMoon web server's HTTP configuration for additional information that might help identify a potential initial-access route.
+
+### 22.1 Inspect HTTP Response Headers Using cURL
+
+The following command was used to retrieve the HTTP response headers from the BlueMoon web server.
+
+```bash
+curl -I http://192.168.56.103/
+```
+
+![HTTP response headers using curl](image%2035.png)
+
+**Figure 35:** HTTP response headers retrieved using cURL.
+
+### 22.2 Identify Web Server Information Using Nmap
+
+The following command was used to identify the web server version and retrieve its HTTP headers.
+
+```bash
+sudo nmap -sV -p 80 --script http-headers 192.168.56.103
+```
+
+![HTTP header enumeration using Nmap](image%2036.png)
+
+**Figure 36:** HTTP header enumeration using Nmap.
+
+### 22.3 Findings
+
+Both investigations confirmed that the BlueMoon web server was accessible on port 80 and running Apache HTTP Server 2.4.38 (Debian).
+
+## 23. Investigation of Hidden Web Directory
+
+The purpose of this investigation was to examine a potentially hidden directory on the BlueMoon web server that could contain useful information for identifying an initial-access vulnerability and locating the three required flags.
+
+### 23.1 Access the Hidden Directory
+
+The following command was used to access the potentially hidden directory on the BlueMoon web server.
+
+```bash
+curl -i http://192.168.56.103/hidden_text
+```
+
+![Investigation of hidden web directory](image%2037.png)
+
+**Figure 37:** Accessing the hidden directory using cURL.
+
+![Hidden directory investigation - Screenshot 2](image%2038.png)
+
+**Figure 38:** Showing the HTTP response and HTML source code.
+
+### 23.2 Findings
+
+The command returned an HTTP 200 OK response, confirming that the `/hidden_text` directory was accessible.
+
+The HTML source displayed a maintenance message and contained a hyperlink labelled "Thank You ..." pointing to a hidden PNG file named `.QR_C0d3.png`.
+
 
 
 
