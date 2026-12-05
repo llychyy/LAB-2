@@ -888,6 +888,100 @@ The file was owned by the `robin` account and had executable permissions for its
 
 The `file` command identified `feedback.sh` as a Bourne-Again shell script containing ASCII text.
 
+## 33. Source Code Analysis of feedback.sh
+
+The purpose of this investigation was to examine the source code of the `feedback.sh` shell script and identify potential security weaknesses that could assist in accessing the second hidden flag.
+
+### 33.1 Examine the Script Source Code
+
+The following command was used to display the source code of the `feedback.sh` script.
+
+```bash
+cat /home/robin/project/feedback.sh
+```
+
+![Source code analysis of feedback.sh](image%2049.png)
+
+**Figure 49:** Source code of the `feedback.sh` shell script.
+
+### 33.2 Findings
+
+The investigation revealed that `feedback.sh` is a Bash script designed to collect feedback from users. The script accepts user input through the `read` command and stores it in the `feedback` variable.
+
+## 34. Investigation of Sudo Privileges
+
+The purpose of this investigation was to examine the sudo permissions assigned to the `robin` account and determine whether the vulnerable `feedback.sh` script could be executed with another user's privileges.
+
+### 34.1 Check Sudo Permissions
+
+The following command was used to display the sudo permissions assigned to the current user.
+
+```bash
+sudo -l
+```
+
+![Sudo privileges of robin account](image%2050.png)
+
+**Figure 50:** Sudo permissions assigned to the `robin` account.
+
+### 34.2 Findings
+
+The `sudo -l` command revealed the following permission:
+
+```text
+(jerry) NOPASSWD: /home/robin/project/feedback.sh
+```
+
+This confirmed that the `robin` account was permitted to execute the `feedback.sh` script with the privileges of the `jerry` account without entering a sudo password.
+
+## 35. Privilege Escalation Testing Through feedback.sh
+
+The purpose of this investigation was to test whether the command-execution vulnerability in `feedback.sh` could be used to execute commands with the privileges of the `jerry` account and locate the second hidden flag.
+
+### 35.1 Execute the Script as Jerry
+
+The following command was used to execute the `feedback.sh` script with the privileges of the `jerry` account.
+
+```bash
+sudo -u jerry /home/robin/project/feedback.sh
+```
+
+![Privilege escalation through feedback.sh](image%2051.png)
+
+**Figure 51:** Executing `feedback.sh` with Jerry's privileges.
+
+### 35.2 Findings
+
+The investigation successfully retrieved the second flag from `/home/jerry/user2.txt`.
+
+The output displayed the message "You Found User-2 Flag", followed by the flag value and a message indicating that the root-level objective remained.
+
+## 36. Investigation of Jerry Group Privileges
+
+The purpose of this investigation was to investigate the group memberships and privileges associated with the `jerry` account and identify potential security weaknesses that could assist in obtaining root-level access and retrieving the third hidden flag.
+
+### 36.1 Identify Jerry's Group Memberships
+
+The `id` command was executed through the feedback script to identify the group memberships associated with the `jerry` account.
+
+```bash
+sudo -u jerry /home/robin/project/feedback.sh
+```
+
+When prompted, the following input was entered:
+
+```bash
+id
+```
+
+![Jerry group privileges investigation](image%2052.png)
+
+**Figure 52:** Identification of Jerry's group memberships.
+
+### 36.2 Findings
+
+This confirmed that Jerry's account belonged to both the `jerry` group and the `docker` group.
+
 
 
 
