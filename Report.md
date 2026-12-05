@@ -574,6 +574,64 @@ The two referenced image files had already been investigated during the previous
 
 No additional resources or confirmed exploitable vulnerabilities were identified through the homepage source code.
 
+## 19. Additional Web Directory Enumeration
+
+The purpose of this investigation was to identify potentially hidden directories and files on the BlueMoon web server that were not discovered during the previous enumeration.
+
+### 19.1 Perform Extended Directory Enumeration
+
+The following command was used to perform directory enumeration with a larger wordlist.
+
+```bash
+gobuster dir -u http://192.168.56.103 -w /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt -t 10
+```
+
+![Extended directory enumeration using Gobuster](image%2032.png)
+
+**Figure 32:** Extended directory enumeration using Gobuster.
+
+### 19.2 Findings
+
+The Gobuster scan completed successfully, reaching 100% progress.
+
+## 20. Web File Enumeration Using GoBuster
+
+The purpose of this investigation was to identify potentially hidden web files on the BlueMoon server by extending the previous directory enumeration to include common file extensions.
+
+### 20.1 Enumerate Web Files
+
+The following command was used to search for files with PHP, HTML and TXT extensions.
+
+```bash
+gobuster dir -u http://192.168.56.103 -w /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt -x php,html,txt -t 10
+```
+
+![Web file enumeration using Gobuster](image%2033.png)
+
+**Figure 33:** Web file enumeration using Gobuster.
+
+## 21. FTP Banner Investigation Using Netcat
+
+The purpose of this investigation was to examine the FTP service banner on the BlueMoon target machine to identify information about the running service and determine whether it provided useful clues for further security assessment.
+
+### 21.1 Connect to the FTP Service
+
+The following command was used to establish a connection to the FTP service on port 21.
+
+```bash
+nc -nv 192.168.56.103 21
+```
+
+![FTP banner investigation using Netcat](image%2034.png)
+
+**Figure 34:** FTP service banner retrieved using Netcat.
+
+### 21.2 Findings
+
+The Netcat connection was established successfully. The output confirmed that port 21 was open and that the FTP server was running vsFTPd 3.0.3.
+
+The server returned response code 220, indicating that it was ready to accept FTP commands.
+
 
 
 
