@@ -770,6 +770,124 @@ cat information.txt
 
 The `information.txt` file contained a message addressed to the user `robin`, warning about password weakness and referring to a password list.
 
+## 28. Examination of Password List
+
+The purpose of this investigation was to examine the password candidates stored in the `p_lists.txt` file, which was discovered in the previous investigation.
+
+### 28.1 Display the Password List
+
+The following command was used to display the contents of the password list.
+
+```bash
+cat p_lists.txt
+```
+
+![Contents of p_lists.txt](image%2044.png)
+
+**Figure 44:** Password candidates contained in `p_lists.txt`.
+
+### 28.2 Findings
+
+Examination of `p_lists.txt` revealed multiple password candidates, including combinations of letters, numbers, and commonly used password patterns.
+
+## 29. SSH Password Testing Using Hydra
+
+To evaluate the security of the robin account by testing the password candidates discovered in p_lists.txt against the SSH service running on the BlueMoon target machine.
+
+### 29.1 Retrieve the Password List and Perform SSH Password Testing
+
+The following commands were used to connect to the FTP service, download the password list and test the password candidates against the SSH service.
+
+```bash
+ftp 192.168.56.103
+hydra -l robin -P p_lists.txt ssh://192.168.56.103 -t 4 -f
+```
+
+![FTP password list download and Hydra SSH testing](image%2045.png)
+
+**Figure 45:** FTP password list download and SSH password testing using Hydra.
+
+### 29.2 Findings
+
+The FTP authentication was successful, and the password list containing 363 bytes was downloaded.
+
+The Hydra command was then executed to test the password candidates against the SSH service running on the BlueMoon target machine.
+
+## 30. Successful SSH Login to Robin Account
+
+The purpose of this investigation was to authenticate to the BlueMoon target machine using the credentials identified through Hydra and investigate the account for the first hidden flag.
+
+### 30.1 Connect to the Robin Account Through SSH
+
+The following command was used to establish an SSH connection to the BlueMoon target machine using the `robin` account.
+
+```bash id="8bdh7c"
+ssh robin@192.168.56.103
+```
+
+![Successful SSH login to Robin account](image%2046.png)
+
+**Figure 46:** Successful SSH login to the BlueMoon target machine using the `robin` account.
+
+### 30.2 Findings
+
+The successful login demonstrated that the password discovered through Hydra was valid for the `robin` account.
+
+This confirmed the weak-password vulnerability identified during the previous investigation and showed that the account could be accessed remotely through SSH.
+
+## 31. Investigation of Robin Home Directory
+
+The purpose of this investigation was to examine the files and directories accessible through the `robin` account to identify and retrieve the first hidden flag within the BlueMoon target machine.
+
+### 31.1 Enumerate the Robin Home Directory
+
+The following commands were used to identify the authenticated user, current working directory and available files.
+
+```bash
+whoami
+pwd
+ls -la
+cat user1.txt
+```
+
+![Investigation of Robin home directory](image%2047.png)
+
+**Figure 47:** Robin home directory enumeration and retrieval of the first flag.
+
+### 31.2 Findings
+
+The investigation confirmed that the authenticated username was `robin` and the current working directory was `/home/robin`.
+
+Directory enumeration revealed several files and directories, including `.local`, `project`, and `user1.txt`.
+
+The `cat user1.txt` command successfully displayed the first flag, confirming that Flag 1 had been obtained.
+
+## 32. Investigation of Robin Project Directory
+
+The purpose of this investigation was to examine the project directory associated with the `robin` account to identify potential vulnerabilities, sensitive information, or clues that could assist in locating the second hidden flag.
+
+### 32.1 Examine the Project Directory
+
+The following commands were used to access the project directory, list its contents and identify the file types.
+
+```bash
+cd /home/robin/project
+ls -la
+file *
+```
+
+![Investigation of Robin project directory](image%2048.png)
+
+**Figure 48:** Enumeration of files in the Robin project directory.
+
+### 32.2 Findings
+
+The investigation revealed a file named `feedback.sh` within the `/home/robin/project` directory.
+
+The file was owned by the `robin` account and had executable permissions for its owner.
+
+The `file` command identified `feedback.sh` as a Bourne-Again shell script containing ASCII text.
+
 
 
 
