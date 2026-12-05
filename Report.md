@@ -524,6 +524,56 @@ The SearchSploit search returned multiple exploit references associated with Apa
 
 However, several results referred to other products, such as Apache Tomcat, Apache CXF and Apache OpenMeetings. Therefore, these results do not confirm that the identified vulnerabilities are applicable to the Apache service running on the BlueMoon machine. The search also returned no shellcode results.
 
+## 17. Embedded File Signature Analysis Using Binwalk
+
+The purpose of this investigation was to examine the downloaded BlueMoon image files for embedded files, compressed archives or additional data that might provide useful information for identifying a potential initial-access vulnerability.
+
+### 17.1 Analyse the Downloaded Image Files
+
+The following command was used to scan both image files for embedded file signatures.
+
+```bash
+binwalk .blue.jpg .starts.jpeg
+```
+
+![Binwalk analysis of downloaded image files](image%2030.png)
+
+**Figure 30:** Binwalk analysis of `.blue.jpg` and `.starts.jpeg`.
+
+### 17.2 Findings
+
+The Binwalk scan successfully analysed both image files.
+
+For `.blue.jpg`, Binwalk scanned 436 signatures and identified JPEG image data using the JFIF 1.01 standard at offset 0.
+
+For `.starts.jpeg`, Binwalk also scanned 436 signatures and identified JPEG image data using the JFIF 1.01 standard at offset 0.
+
+No additional recognizable file signatures were reported for either image.
+
+## 18. Targeted Web Application Investigation
+
+The purpose of this investigation was to examine the HTTP response and HTML source code of the BlueMoon homepage to identify possible application-specific clues or resources relevant to gaining initial access.
+
+### 18.1 Inspect the Homepage
+
+The following command was used to retrieve the HTTP response and HTML source code of the BlueMoon homepage.
+
+```bash
+curl -i http://192.168.56.103/
+```
+
+![Targeted web application investigation using curl](image%2031.png)
+
+**Figure 31:** HTTP response and homepage source code retrieved using curl.
+
+### 18.2 Findings
+
+The investigation confirmed that the homepage contained a simple HTML structure with limited interactive functionality.
+
+The two referenced image files had already been investigated during the previous metadata and file signature analyses.
+
+No additional resources or confirmed exploitable vulnerabilities were identified through the homepage source code.
+
 
 
 
