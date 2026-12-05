@@ -982,6 +982,100 @@ id
 
 This confirmed that Jerry's account belonged to both the `jerry` group and the `docker` group.
 
+## 37. Investigation of Docker Access
+
+The purpose of this investigation was to determine whether the `jerry` account could access the Docker service and investigate whether its Docker group membership provided a potential path toward root-level access.
+
+### 37.1 Examine Docker Containers
+
+The following command was executed through the feedback script to list the available Docker containers.
+
+```bash
+sudo -u jerry /home/robin/project/feedback.sh
+```
+
+When prompted, the following input was entered:
+
+```bash
+docker ps -a
+```
+
+![Docker container investigation](image%2053.png)
+
+**Figure 53:** Docker container enumeration using `docker ps -a`.
+
+### 37.2 Findings
+
+The command successfully displayed information about an existing Docker container named `suspicious_lamport`.
+
+The container used the `alpine` image, had the command `/bin/sh`, and was in an exited state with exit code 0.
+
+## 38. Docker Image Investigation
+
+The purpose of this investigation was to identify the Docker images available on the BlueMoon target machine and determine whether they could be relevant to the final privilege-escalation stage.
+
+### 38.1 List Available Docker Images
+
+The following command was executed through the feedback script to display the available Docker images.
+
+```bash
+sudo -u jerry /home/robin/project/feedback.sh
+```
+
+When prompted, the following input was entered:
+
+```bash
+docker images
+```
+
+![Docker image investigation](image%2054.png)
+
+**Figure 54:** Available Docker images on the BlueMoon target machine.
+
+### 38.2 Findings
+
+The investigation identified one locally available Docker image named `alpine` with the tag `latest`.
+
+The image had an ID of `28f6e2705743` and a size of approximately 5.61 MB.
+
+## 39. Docker Privilege Escalation and Root Flag Investigation
+
+The purpose of this investigation was to investigate whether the Docker permissions associated with the `jerry` account could be used to access the root directory and retrieve the third hidden flag.
+
+### 39.1 Retrieve the Root Flag
+
+The following command was executed through the feedback script to access the root flag using the available Alpine Docker image.
+
+```bash
+sudo -u jerry /home/robin/project/feedback.sh
+```
+
+When prompted, the following Docker command was entered:
+
+```bash
+docker run --rm -v /:/host alpine cat /host/root/root.txt
+```
+
+![Docker privilege escalation and root flag](image%2055.png)
+
+**Figure 55:** Docker privilege escalation and retrieval of the root flag.
+
+### 39.2 Findings
+
+The Docker command executed successfully and displayed the contents of `/root/root.txt`.
+
+The output included the messages "Congratulations", "You Reached Root", and "Root-Flag", followed by the final flag value.
+
+## 40. Conclusion
+
+In conclusion, the vulnerability assessment conducted on the BlueMoon2021 target machine was successfully completed, with all three hidden flags retrieved. Throughout the investigation, various security assessment tools and techniques were used, including Nmap, Gobuster, FTP, Hydra, SSH, and Docker, to identify vulnerabilities and examine the security weaknesses present in the target system.
+
+The assessment revealed several significant security weaknesses, including weak password security, insecure handling of user input, misconfigured sudo permissions, and excessive Docker group privileges. The weak password associated with the `robin` account allowed successful SSH authentication, leading to the discovery of the first flag. Further investigation identified a command execution vulnerability in the `feedback.sh` script, which enabled commands to be executed with the privileges of the `jerry` account and allowed the second flag to be retrieved. Finally, Jerry's membership in the Docker group enabled access to the host filesystem through a Docker container, resulting in the successful retrieval of the third flag from the root directory.
+
+Overall, this assessment demonstrated how multiple security weaknesses can be combined to compromise different levels of a system. The findings highlight the importance of implementing strong password policies, validating user input, restricting sudo permissions, and managing privileged group memberships appropriately. By addressing these vulnerabilities, organizations can reduce the risk of unauthorized access, privilege escalation, and exposure of sensitive information.
+
+This lab also provided valuable practical experience in vulnerability identification, exploitation, and security assessment within a controlled virtual environment.
+
 
 
 
