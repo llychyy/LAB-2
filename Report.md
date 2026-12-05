@@ -390,6 +390,62 @@ The `.starts.jpeg` resource was also investigated using curl to determine whethe
 
 Both image files were successfully accessed through the HTTP service, and both responses identified the web server as Apache/2.4.38 (Debian).
 
+---
+
+## 14. Image Metadata Investigation Using ExifTool
+
+### 14.1 Downloading Images Using Wget
+
+The purpose of this investigation was to examine the metadata of image files discovered on the BlueMoon website. The investigation aimed to identify embedded information that could provide additional clues about the target system.
+
+**Command:**
+
+```bash
+wget http://192.168.56.103/.blue.jpg
+```
+![Downloading Blue Image](image%2021.png)
+
+*Figure 21: Downloading .blue.jpg Using Wget*
+
+The `.blue.jpg` image was successfully downloaded from the BlueMoon web server.
+
+**Command:**
+
+```bash
+wget http://192.168.56.103/.starts.jpeg
+```
+![Downloading Starts Image](image%2022.png)
+
+*Figure 22: Downloading .starts.jpeg Using Wget*
+
+The `.starts.jpeg` image was successfully downloaded from the BlueMoon web server.
+
+### 14.2 Image Metadata Analysis Using ExifTool
+
+The purpose of this step was to examine the metadata embedded within the downloaded image files from the BlueMoon web server. This investigation aimed to identify additional information that might provide useful clues for vulnerability identification and further security assessment.
+
+**First Command:**
+
+```bash
+exiftool .blue.jpg
+```
+
+![ExifTool Blue Image Analysis](image%2023.png)
+
+*Figure 23: Metadata Analysis of .blue.jpg Using ExifTool*
+
+**Second Command:**
+
+```bash
+exiftool .starts.jpeg
+```
+
+![ExifTool Starts Image Analysis](image%2024.png)
+
+*Figure 24: Metadata Analysis of .starts.jpeg Using ExifTool*
+
+Both images were successfully analysed using ExifTool.
+
 
 
 
