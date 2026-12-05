@@ -690,6 +690,86 @@ The command returned an HTTP 200 OK response, confirming that the `/hidden_text`
 
 The HTML source displayed a maintenance message and contained a hyperlink labelled "Thank You ..." pointing to a hidden PNG file named `.QR_C0d3.png`.
 
+## 24. Discovery of Hidden QR Code
+
+The purpose of this investigation was to examine the hidden image resource discovered in the BlueMoon web server and determine whether it contained information that could assist in locating the three required flags.
+
+### 24.1 Access the Hidden QR Code Image
+
+The following URL was identified as the hidden PNG image resource.
+
+```text
+http://192.168.56.103/.QR_C0d3.png
+```
+
+![Hidden QR code image](image%2039.png)
+
+**Figure 39:** Hidden QR code image discovered on the BlueMoon web server.
+
+## 25. Successful Login to the BlueMoon Target Machine
+
+The authentication attempt using the `userftp` account was successful. The BlueMoon system displayed the Debian GNU/Linux welcome message and provided a `$` command prompt, indicating that an interactive shell session had been established.
+
+![Successful login to BlueMoon target machine](image%2040.png)
+
+**Figure 40:** Successful authentication and interactive shell access to the BlueMoon target machine.
+
+## 26. User Account and Directory Enumeration
+
+After successfully accessing the BlueMoon target machine, several commands were executed to identify the current user, working directory, user permissions and available home directories.
+
+### 26.1 Execute User Enumeration Commands
+
+The following commands were used to gather information about the current user and system directories.
+
+```bash
+whoami
+pwd
+ls -la
+id
+ls -la /home
+```
+
+![User account and directory enumeration](image%2041.png)
+
+**Figure 41:** User account and directory enumeration commands.
+
+## 27. Investigation of the UserFTP Files Directory
+
+The purpose of this investigation was to examine the files directory belonging to the `userftp` account and identify any files that might contain useful information for further investigation.
+
+### 27.1 Navigate and Identify Available Files
+
+The following commands were used to access the directory, list its contents and identify the file types.
+
+```bash
+cd /home/userftp/files
+ls -la
+file *
+```
+
+![Investigation of userftp files directory](image%2042.png)
+
+**Figure 42:** Files discovered in the `userftp` directory.
+
+The investigation identified two files: `information.txt` and `p_list.txt`.
+
+### 27.2 Examine the Information File
+
+The following command was used to display the contents of `information.txt`.
+
+```bash
+cat information.txt
+```
+
+![Contents of information.txt](image%2043.png)
+
+**Figure 43:** Contents of the `information.txt` file.
+
+### 27.3 Findings
+
+The `information.txt` file contained a message addressed to the user `robin`, warning about password weakness and referring to a password list.
+
 
 
 
