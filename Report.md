@@ -446,6 +446,84 @@ exiftool .starts.jpeg
 
 Both images were successfully analysed using ExifTool.
 
+## 15. Embedded Text Investigation Using Strings
+
+The purpose of this investigation was to examine the downloaded BlueMoon image files for readable text sequences that might contain hidden messages, file references or other useful information.
+
+### 15.1 Analyse the .blue.jpg File
+
+The following command was used to extract readable text sequences from the `.blue.jpg` image file.
+
+```bash
+strings -n 8 .blue.jpg | less
+```
+
+![Strings analysis of .blue.jpg](image%2025.png)
+
+**Figure 25:** Strings analysis of the `.blue.jpg` image file.
+
+Most of the extracted sequences appeared to be random text associated with the JPEG image's binary data. No obvious passwords, meaningful hidden messages or authentication credentials were identified in the displayed output.
+
+### 15.2 Analyse the .starts.jpeg File
+
+The following command was used to extract readable text sequences from the `.starts.jpeg` image file.
+
+```bash
+strings -n 8 .starts.jpeg | less
+```
+
+![Strings analysis of .starts.jpeg](image%2026.png)
+
+**Figure 26:** Strings analysis of the `.starts.jpeg` image file.
+
+Most of the displayed sequences appeared to be random characters associated with the compressed JPEG data. No obvious passwords, hidden messages or authentication credentials were identified in the displayed output.
+
+## 16. Known Vulnerability Research Using SearchSploit
+
+The purpose of this investigation was to identify publicly documented vulnerabilities associated with the software versions discovered during the BlueMoon service enumeration.
+
+### 16.1 Search for FTP Vulnerabilities
+
+The following command was used to search for known vulnerabilities related to vsFTPd version 3.0.3.
+
+```bash
+searchsploit vsftpd 3.0.3
+```
+
+![SearchSploit results for vsFTPd 3.0.3](image%2027.png)
+
+**Figure 27:** SearchSploit results for vsFTPd 3.0.3.
+
+### 16.2 Search for SSH Vulnerabilities
+
+The following command was used to search for known vulnerabilities associated with OpenSSH version 7.9.
+
+```bash
+searchsploit OpenSSH 7.9
+```
+
+![SearchSploit results for OpenSSH 7.9](image%2028.png)
+
+**Figure 28:** SearchSploit results for OpenSSH 7.9.
+
+### 16.3 Search for Apache Vulnerabilities
+
+The following command was used to search for publicly documented vulnerabilities related to Apache version 2.4.38.
+
+```bash
+searchsploit Apache 2.4.38
+```
+
+![SearchSploit results for Apache 2.4.38](image%2029.png)
+
+**Figure 29:** SearchSploit results for Apache 2.4.38.
+
+### 16.4 Findings
+
+The SearchSploit search returned multiple exploit references associated with Apache-related software. The results included references involving remote code execution, denial of service, directory traversal, remote buffer overflow and local file inclusion.
+
+However, several results referred to other products, such as Apache Tomcat, Apache CXF and Apache OpenMeetings. Therefore, these results do not confirm that the identified vulnerabilities are applicable to the Apache service running on the BlueMoon machine. The search also returned no shellcode results.
+
 
 
 
